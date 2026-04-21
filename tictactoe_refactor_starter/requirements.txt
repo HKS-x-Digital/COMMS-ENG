@@ -1,0 +1,6 @@
+Flask>=3.0
+bcrypt>=4.1
+mysql-connector-python>=9.0
+# Optional for cloud sync:
+gspread>=6.0
+google-auth>=2.0

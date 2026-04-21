@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Tic-Tac-Toe BUS Project Dashboard</h1>
+  <p class="muted">MariaDB-backed dashboard. The completed games table below uses the same export record shape that is written to Google Sheets.</p>
+
+  <div class="grid two-col">
+    <section class="card">
+      <h2>Top Players</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Total Games</th>
+            <th>Wins</th>
+            <th>Losses</th>
+            <th>Draws</th>
+            <th>Win Rate %</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in leaderboard %}
+          <tr>
+            <td><a href="/history/{{ row.player_id }}">{{ row.display_name }}</a></td>
+            <td>{{ row.total_games or 0 }}</td>
+            <td>{{ row.wins or 0 }}</td>
+            <td>{{ row.losses or 0 }}</td>
+            <td>{{ row.draws or 0 }}</td>
+            <td>{{ row.win_rate_percent or 0 }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Recently Synced / Exportable Games</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Game</th>
+            <th>Players</th>
+            <th>Result</th>
+            <th>Moves</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in completed_games %}
+          <tr>
+            <td><a href="/game/{{ row.game_id }}">#{{ row.game_id }}</a><br><span class="muted">{{ row.game_mode }}{% if row.difficulty_level %} / {{ row.difficulty_level }}{% endif %}</span></td>
+            <td>{{ row.player1_name }} ({{ row.player1_symbol }})<br>{{ row.player2_name }} ({{ row.player2_symbol }})</td>
+            <td>{{ row.result_code }}<br><span class="muted">Winner: {{ row.winner_name }}</span></td>
+            <td>{{ row.move_count }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p><a href="/completed-games">View full completed games table</a></p>
+    </section>
+  </div>
+{% endblock %}

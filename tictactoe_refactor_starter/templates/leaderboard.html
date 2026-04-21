@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Leaderboard</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Player</th>
+        <th>Email</th>
+        <th>Total Games</th>
+        <th>Wins</th>
+        <th>Losses</th>
+        <th>Draws</th>
+        <th>Win Rate %</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in leaderboard %}
+      <tr>
+        <td><a href="/history/{{ row.player_id }}">{{ row.display_name }}</a></td>
+        <td>{{ row.email }}</td>
+        <td>{{ row.total_games or 0 }}</td>
+        <td>{{ row.wins or 0 }}</td>
+        <td>{{ row.losses or 0 }}</td>
+        <td>{{ row.draws or 0 }}</td>
+        <td>{{ row.win_rate_percent or 0 }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

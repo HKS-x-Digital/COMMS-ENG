@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Completed Games Export View</h1>
+  <p class="muted">This page shows the same completed-game fields that are sent to Google Sheets after a game is finalized.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Game ID</th>
+        <th>Started</th>
+        <th>Ended</th>
+        <th>Mode</th>
+        <th>Difficulty</th>
+        <th>Player 1</th>
+        <th>Player 2 / AI</th>
+        <th>Result</th>
+        <th>Winner</th>
+        <th>Moves</th>
+        <th>Duration (s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in completed_games %}
+      <tr>
+        <td><a href="/game/{{ row.game_id }}">{{ row.game_id }}</a></td>
+        <td>{{ row.started_at }}</td>
+        <td>{{ row.ended_at }}</td>
+        <td>{{ row.game_mode }}</td>
+        <td>{{ row.difficulty_level or '-' }}</td>
+        <td>{{ row.player1_name }} ({{ row.player1_symbol }})</td>
+        <td>{{ row.player2_name }} ({{ row.player2_symbol }})</td>
+        <td>{{ row.result_code }}</td>
+        <td>{{ row.winner_name }}</td>
+        <td>{{ row.move_count }}</td>
+        <td>{{ row.duration_seconds or '-' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

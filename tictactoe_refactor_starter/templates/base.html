@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tic-Tac-Toe BUS Project</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; }
+      table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+      th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; vertical-align: top; }
+      nav a { margin-right: 1rem; }
+      .muted { color: #666; }
+      .grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+      .card { border: 1px solid #ddd; padding: 1rem; border-radius: 8px; }
+      @media (min-width: 980px) {
+        .grid.two-col { grid-template-columns: 1.2fr 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/leaderboard">Leaderboard</a>
+      <a href="/completed-games">Completed Games</a>
+    </nav>
+    {% block content %}{% endblock %}
+  </body>
+</html>

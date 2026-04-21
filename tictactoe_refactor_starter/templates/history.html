@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Recent Games for Player {{ player_id }}</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Game ID</th>
+        <th>Started</th>
+        <th>Mode</th>
+        <th>Difficulty</th>
+        <th>Result</th>
+        <th>Duration (s)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in history %}
+      <tr>
+        <td><a href="/game/{{ row.game_id }}">{{ row.game_id }}</a></td>
+        <td>{{ row.started_at }}</td>
+        <td>{{ row.game_mode }}</td>
+        <td>{{ row.difficulty_level or '-' }}</td>
+        <td>{{ row.result_code }}</td>
+        <td>{{ row.duration_seconds or '-' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

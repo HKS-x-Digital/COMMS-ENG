@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Game {{ summary.game_id }}</h1>
+  <p>Mode: {{ summary.game_mode }} | Difficulty: {{ summary.difficulty_level or '-' }} | Result: {{ summary.result_code }}</p>
+  <p>Started: {{ summary.started_at }} | Ended: {{ summary.ended_at }} | Duration: {{ summary.duration_seconds }} seconds</p>
+
+  <h2>Export / Cloud Sync Row</h2>
+  <table>
+    <thead>
+      <tr>
+        {% for key in export_row.keys() %}
+        <th>{{ key }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        {% for value in export_row.values() %}
+        <td>{{ value }}</td>
+        {% endfor %}
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Participants</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Slot</th>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Symbol</th>
+        <th>Starting Player</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for participant in participants %}
+      <tr>
+        <td>{{ participant.participant_slot }}</td>
+        <td>{{ participant.participant_type }}</td>
+        <td>{{ participant.display_name or participant.participant_type }}</td>
+        <td>{{ participant.assigned_symbol }}</td>
+        <td>{{ 'Yes' if participant.is_starting_player else 'No' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Moves</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Row</th>
+        <th>Col</th>
+        <th>Symbol</th>
+        <th>Player</th>
+        <th>Timestamp</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for move in moves %}
+      <tr>
+        <td>{{ move.move_number }}</td>
+        <td>{{ move.row_position }}</td>
+        <td>{{ move.col_position }}</td>
+        <td>{{ move.assigned_symbol }}</td>
+        <td>{{ move.display_name or move.participant_type }}</td>
+        <td>{{ move.move_timestamp }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
